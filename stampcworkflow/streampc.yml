@@ -1,0 +1,17 @@
+name: Build and Test
+on:
+ push:
+   branches:
+     - main
+jobs:
+ build:
+   runs-on: macos-latest-xlarge
+   steps:
+     - name: Checkout code
+       uses: actions/checkout@v3
+     - name: Set up Xcode
+       uses: maxim-lobanov/setup-xcode@v1
+       with:
+         xcode-version: '14'
+     - name: Build project
+       run: xcodebuild -scheme MyApp -sdk iphonesimulator build
